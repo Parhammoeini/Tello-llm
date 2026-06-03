@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "session_start": "2026-06-03T12:55:33.647668",
+    "total_goals": 1
+  },
+  "records": [
+    {
+      "timestamp": "2026-06-03T12:58:29.353583",
+      "goal": "move forward 1 meter",
+      "commands": [
+        {
+          "cmd": "move",
+          "direction": "forward",
+          "cm": 100
+        }
+      ],
+      "llm_latency_ms": 14539.77,
+      "execution_time_ms": 0.29,
+      "total_ms": 14540.06,
+      "success": true,
+      "num_commands": 1
+    }
+  ]
+}

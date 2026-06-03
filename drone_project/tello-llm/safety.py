@@ -1,6 +1,7 @@
 # safety.py
-import threading, sys
-from pynput import keyboard  # pip install pynput
+import threading
+import sys
+from pynput import keyboard
 
 class SafetyWatchdog:
     def __init__(self, drone_controller):
@@ -15,9 +16,14 @@ class SafetyWatchdog:
     def _listen(self):
         def on_press(key):
             if key == keyboard.Key.esc:
-                print("\n🚨 ABORT triggered — landing now")
+                print("\n🚨 ABORT triggered — forcing safe landing sequence immediately")
                 self.abort.set()
-                self.drone.emergency()
+                # Bypass wrapper parameters and send direct emergency command
+                try:
+                    self.drone.tello.emergency()
+                except:
+                    pass
+                self.drone.land()
                 sys.exit(0)
 
         with keyboard.Listener(on_press=on_press) as listener:
